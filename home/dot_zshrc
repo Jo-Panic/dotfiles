@@ -128,8 +128,13 @@ source <(fzf --zsh)
 
 # Ctrl+f pour ouvrir une session tmux avec ~/.local/bin/tmux-sessionizer.sh
 # Widget ZLE (et non bindkey -s) : la commande n'est ni écrite dans le prompt, ni ajoutée à l'historique
+# Dans Rex (REX_BLOCK défini), utilise rex-sessionizer.sh à la place
 tmux-sessionizer-widget() {
-  tmux-sessionizer.sh < /dev/tty
+  if [[ -n $REX_BLOCK ]]; then
+    rex-sessionizer.sh < /dev/tty
+  else
+    tmux-sessionizer.sh < /dev/tty
+  fi
   zle reset-prompt
 }
 zle -N tmux-sessionizer-widget
