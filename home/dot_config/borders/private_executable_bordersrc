@@ -2,8 +2,8 @@
 
 options=(
   ax_focus=on
-  style=round
-  width=8.0
+  style=uniform
+  width=6.0
   hidpi=on
   active_color=0xff89b4fa
   inactive_color=0xff313244
